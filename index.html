@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Policy Mapping Review | KU Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./pilot-data.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://github.com/jknowles73/-policy-mapping-demo" aria-label="KU Workbench repository">KU <span>Policy Control Workbench</span></a>
+    <a class="source-link" href="https://github.com/jknowles73/-policy-mapping-demo">Repository</a>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">Pilot application · sample policy templates</p>
+      <h1>Policy mapping review</h1>
+      <p class="lede">Review a policy requirement, inspect candidate control mappings, and record your decision. Candidates are review leads, not compliance findings.</p>
+    </section>
+
+    <section class="notice" role="note">
+      <strong>Sample data only.</strong>
+      This prototype loads the public-template pilot records. Review decisions are saved in this browser only. Do not enter private policy text.
+    </section>
+
+    <section class="toolbar" aria-label="Review tools">
+      <label class="reviewer-field" for="reviewer">Reviewer name <span>optional</span>
+        <input id="reviewer" type="text" autocomplete="name" placeholder="Name for exported review record">
+      </label>
+      <div class="toolbar-actions">
+        <span id="save-status" class="save-status" aria-live="polite">Loading pilot data…</span>
+        <button id="export-button" class="button button-primary" type="button" disabled>Export review CSV</button>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Policy requirements and mappings">
+      <aside class="requirements-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Source requirements</p>
+            <h2 id="requirements-heading">Pilot list</h2>
+          </div>
+          <span id="requirement-count" class="count-pill">—</span>
+        </div>
+        <label class="search-label" for="search">Search requirements</label>
+        <input id="search" class="input" type="search" placeholder="ID or wording">
+        <label class="search-label" for="filter">Show</label>
+        <select id="filter" class="input">
+          <option value="all">All requirements</option>
+          <option value="needs-review">Needs mapping review</option>
+          <option value="placeholders">Has template decisions</option>
+        </select>
+        <div id="requirement-list" class="requirement-list" aria-label="Requirement results"></div>
+      </aside>
+
+      <section id="detail-panel" class="detail-panel panel" aria-live="polite">
+        <div class="loading-state">Loading requirements and mappings…</div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Mapping sources and attribution are listed in this demo repository. Review decisions stay in this browser.</p>
+      <a href="https://github.com/jknowles73/-policy-mapping-demo#readme">Sample data and privacy notes</a>
+    </footer>
+  </main>
+</body>
+</html>
+
