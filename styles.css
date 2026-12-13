@@ -202,3 +202,11 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.5rem); line-
   .toolbar-actions { flex-direction: column-reverse; }
 }
 
+
+
+/* Constrain the single-column phone layout to the viewport. */
+@media (max-width: 780px) {
+  .page, .workspace, .requirements-panel, .detail-panel, .requirement-list, .requirement-item { min-width: 0; width: 100%; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .requirement-item, .requirement-snippet { overflow-wrap: anywhere; }
+}
