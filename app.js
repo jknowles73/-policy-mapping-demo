@@ -133,6 +133,9 @@ function renderList() {
       selectedRequirementId = requirement.requirement_id;
       renderList();
       renderDetail();
+      if (window.matchMedia("(max-width: 780px)").matches) {
+        window.requestAnimationFrame(() => ui.detail.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
     });
     ui.list.append(button);
   });
@@ -227,6 +230,13 @@ function renderDetail() {
   }
 
   const rows = associatedMappings(requirement.requirement_id);
+  const backButton = element("button", "button button-back-to-list", "↑ Back to requirements");
+  backButton.type = "button";
+  backButton.addEventListener("click", () => {
+    const target = ui.list.querySelector('[aria-current="true"]') || ui.list.closest(".requirements-panel");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   const header = element("div", "detail-header");
   const title = element("div");
   title.append(element("p", "eyebrow", "Requirement detail"));
@@ -253,7 +263,7 @@ function renderDetail() {
   if (rows.length === 0) candidateList.append(element("p", "empty-state", "No mapping rows are linked to this requirement yet."));
   candidateSection.append(candidateList);
 
-  ui.detail.replaceChildren(header, sourceSection, candidateSection);
+  ui.detail.replaceChildren(backButton, header, sourceSection, candidateSection);
 }
 
 function updateCounts() {

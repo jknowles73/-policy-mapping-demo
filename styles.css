@@ -103,6 +103,7 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.5rem); line-
 .button-primary { color: #fff; background: var(--blue); }
 .button-primary:hover { background: #104c8e; }
 .button:disabled { opacity: .55; cursor: not-allowed; }
+.button-back-to-list { display: none; margin-bottom: 12px; }
 
 .workspace {
   display: grid;
@@ -185,9 +186,10 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.5rem); line-
   .reviewer-field input { width: 100%; }
   .toolbar-actions { align-items: start; justify-content: space-between; }
   .workspace { grid-template-columns: 1fr; }
-  .requirements-panel { position: static; max-height: none; }
+  .requirements-panel { position: static; max-height: none; scroll-margin-top: 12px; }
   .requirement-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .detail-panel { min-height: 280px; }
+  .detail-panel { min-height: 280px; scroll-margin-top: 12px; }
+  .button-back-to-list { display: inline-flex; }
 }
 @media (max-width: 520px) {
   .brand span { display: block; margin: -2px 0 0; font-size: .8rem; }
