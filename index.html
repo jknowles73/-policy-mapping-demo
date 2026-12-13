@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10233f">
   <title>Policy Mapping Review | KU Demo</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script src="./pilot-data.js"></script>
   <script type="module" src="./app.js?v=2"></script>
 </head>
@@ -15,6 +15,7 @@
     <a class="source-link" href="https://github.com/jknowles73/-policy-mapping-demo">Repository</a>
   </header>
 
+
   <main class="page">
     <section class="intro">
       <p class="eyebrow">Pilot application · sample policy templates</p>
@@ -22,10 +23,12 @@
       <p class="lede">Review a policy requirement, inspect candidate control mappings, and record your decision. Candidates are review leads, not compliance findings.</p>
     </section>
 
+
     <section class="notice" role="note">
       <strong>Sample data only.</strong>
       This prototype loads the public-template pilot records. Review decisions are saved in this browser only. Do not enter private policy text.
     </section>
+
 
     <section class="toolbar" aria-label="Review tools">
       <label class="reviewer-field" for="reviewer">Reviewer name <span>optional</span>
@@ -36,6 +39,7 @@
         <button id="export-button" class="button button-primary" type="button" disabled>Export review CSV</button>
       </div>
     </section>
+
 
     <section class="workspace" aria-label="Policy requirements and mappings">
       <aside class="requirements-panel panel">
@@ -57,16 +61,6 @@
         <div id="requirement-list" class="requirement-list" aria-label="Requirement results"></div>
       </aside>
 
+
       <section id="detail-panel" class="detail-panel panel" aria-live="polite">
         <div class="loading-state">Loading requirements and mappings…</div>
-      </section>
-    </section>
-
-    <footer class="footer">
-      <p>Mapping sources and attribution are listed in this demo repository. Review decisions stay in this browser.</p>
-      <a href="https://github.com/jknowles73/-policy-mapping-demo#readme">Sample data and privacy notes</a>
-    </footer>
-  </main>
-</body>
-</html>
-
